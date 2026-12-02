@@ -1,7 +1,61 @@
-node_modules
-dist
-.DS_Store
-.env
+# ---- dependencies / runtime environments ----------------------------------
+node_modules/
+.remotion/
+.pnp.*
+.venv/
+venv/
+manim/.venv/
+manim/media/
+__pycache__/
+*.py[cod]
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# ---- generated video / review artifacts -----------------------------------
+dist/
+output/*
+!output/.gitkeep
+preview/*
+!preview/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# media: rendered files are published separately, never committed
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.wav
+*.mp3
+*.m4a
+
+# ---- audio assets (bring your own, or generate placeholders) --------------
+public/audio/**
+!public/audio/.gitkeep
+
+# ---- third-party clones and build outputs ---------------------------------
+web3AttackRemotion/DeFiHackLabs/
+web3AttackRemotion/**/lib/forge-std/
+web3AttackRemotion/**/out/
+web3AttackRemotion/**/cache/
+web3AttackRemotion/**/broadcast/
+web3AttackRemotion/**/_scratch/
+web3AttackRemotion/**/*.csv
+web3AttackRemotion/**/*.xlsx
+web3AttackRemotion/**/*.log
+web3AttackRemotion/**/*.jpg
+web3AttackRemotion/**/*.jpeg
+web3AttackRemotion/**/*.png
+
+# ---- agent skills (installed locally, not part of the project) ------------
+.agents/
+.claude/
+skills-lock.json
+
+# ---- local / editor -------------------------------------------------------
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tsbuildinfo

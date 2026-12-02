@@ -1,0 +1,176 @@
+{
+ "claim_events": 78,
+ "source_transfers": 5,
+ "total_avoi_raw": "26585248314304578",
+ "total_avoi": "26,585,248,314.304577",
+ "batches": [
+  {
+   "src_tx": "CZCBCBCFYMY7MVM3FH2TOZAXV4OCVR5IFYNQQ3YARAC4S2NCSJTQ",
+   "claim_id": 60973902,
+   "amount_per_claim_avoi": "99,800,100.000000",
+   "replays": 16,
+   "first_block": 60542658,
+   "last_block": 60542740,
+   "first_ts": "2026-11-21T22:08:27Z",
+   "last_ts": "2026-11-21T22:08:43Z",
+   "total_avoi_raw": "1596801600000000",
+   "proof_b_len_seq": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+   ],
+   "sample_tx": [
+    "0x08f1a363ad7611801860c8b06638de4322c85970faf0a4b3cbd38fd2328d618b",
+    "0x21e859f2157159b289ba8321aa47d74f78defe9e90a745974fb7ec1fbb604b7b",
+    "0xdf6d74e149dc630ddbab444621b5d29ce79a6a66e9b03e8f870866dd2c232f22"
+   ]
+  },
+  {
+   "src_tx": "LRR3ECA5WTZKE22QYYRXNODQHCPHWWMIMUXNBMNIJXPGMEHUNEKQ",
+   "claim_id": 60979017,
+   "amount_per_claim_avoi": "109,780,110.000000",
+   "replays": 14,
+   "first_block": 60547389,
+   "last_block": 60547468,
+   "first_ts": "2026-11-21T22:24:13Z",
+   "last_ts": "2026-11-21T22:24:29Z",
+   "total_avoi_raw": "1536921540000000",
+   "proof_b_len_seq": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "sample_tx": [
+    "0x4e73b6caba4997a7ef49cdda16cb91521b3287d79c7f5049390ecb97ef5a546e",
+    "0xf2ec9f12ced09700fa48235b70028af87ffab1e95f271f1290c5166276f288b6",
+    "0x329fb191d4856b64002f75d6e503403eca932461693cff5086ce5a8fdf0a0fa2"
+   ]
+  },
+  {
+   "src_tx": "BUOIMTRUN2IBWYAJ3QITRRHKUNUZRK7RKOASDQXWCLCUIFPTNRMQ",
+   "claim_id": 60987114,
+   "amount_per_claim_avoi": "403,435,158.844421",
+   "replays": 18,
+   "first_block": 60555842,
+   "last_block": 60557150,
+   "first_ts": "2026-11-21T22:52:24Z",
+   "last_ts": "2026-11-21T22:56:45Z",
+   "total_avoi_raw": "7261832859199578",
+   "proof_b_len_seq": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ],
+   "sample_tx": [
+    "0xa2acfe9492979d6798a78a834c926ac31df92815f96cd2a7e8a9c19ff71c1360",
+    "0xb8e6936f01fec8371c692a8f01d72e6c3536708cb547cb26e0cb677162d8e4d5",
+    "0x13a003ea2b5b7c962c1b32ca4eb399b74453c6b24435c2eb9b099d44ab022418"
+   ]
+  },
+  {
+   "src_tx": "WNBPW26OOEKU5VH223UMR5VEJWHGQNPYQ5R5VIGEDOHKXP546FPQ",
+   "claim_id": 60992279,
+   "amount_per_claim_avoi": "261,309,455.314037",
+   "replays": 15,
+   "first_block": 60560623,
+   "last_block": 60560853,
+   "first_ts": "2026-11-21T23:08:20Z",
+   "last_ts": "2026-11-21T23:09:06Z",
+   "total_avoi_raw": "3919641829710555",
+   "proof_b_len_seq": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sample_tx": [
+    "0xee3524d51548fa7bc55dc6cc0bc2bd1e0325ce02b9557bd80ef3e0ed2f39bad5",
+    "0xf4155c4993968497333d5be17c0088a34c5cbc318b3d302e8b93faf327eba27f",
+    "0x9949d51cb7cabc54ac636ae876db594dd472e79d7a4fe5407a958557604779a2"
+   ]
+  },
+  {
+   "src_tx": "52PFM3LPVH7EO6NNICUQNS74LHU2VNNBOMQVA3NHZULLMFE5K4DA",
+   "claim_id": 60994044,
+   "amount_per_claim_avoi": "818,003,365.692963",
+   "replays": 15,
+   "first_block": 60562583,
+   "last_block": 60562766,
+   "first_ts": "2026-11-21T23:14:52Z",
+   "last_ts": "2026-11-21T23:15:28Z",
+   "total_avoi_raw": "12270050485394445",
+   "proof_b_len_seq": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "sample_tx": [
+    "0x5909827bd8058746f7357f6434a3f37cea2074627e7a45bea1a3cfa20fa4b1f1",
+    "0x8ad5b68d2b5b68543f7cee364c5fffbe5046535c0f25d24cfa1250d87e9bfb72",
+    "0xec34f0bc205c23d44a00c60227d2e426d2356574b28bfe102c4232473f969f9f"
+   ]
+  }
+ ]
+}

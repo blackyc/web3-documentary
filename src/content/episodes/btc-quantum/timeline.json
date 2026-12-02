@@ -1,0 +1,144 @@
+{
+  "slug": "btc-quantum",
+  "fps": 30,
+  "totalFrames": 7142,
+  "totalSeconds": 238.067,
+  "shots": [
+    {
+      "id": "s01",
+      "from": 0,
+      "durationInFrames": 390,
+      "audio": "audio/vo/s01.mp3",
+      "audioStartFrame": 45,
+      "audioSeconds": 10.656
+    },
+    {
+      "id": "s02",
+      "from": 390,
+      "durationInFrames": 397,
+      "audio": "audio/vo/s02.mp3",
+      "audioStartFrame": 407,
+      "audioSeconds": 11.832
+    },
+    {
+      "id": "s03",
+      "from": 787,
+      "durationInFrames": 396,
+      "audio": "audio/vo/s03.mp3",
+      "audioStartFrame": 804,
+      "audioSeconds": 11.808
+    },
+    {
+      "id": "s04",
+      "from": 1183,
+      "durationInFrames": 504,
+      "audio": "audio/vo/s04.mp3",
+      "audioStartFrame": 1200,
+      "audioSeconds": 15.384
+    },
+    {
+      "id": "s05",
+      "from": 1687,
+      "durationInFrames": 397,
+      "audio": "audio/vo/s05.mp3",
+      "audioStartFrame": 1704,
+      "audioSeconds": 11.832
+    },
+    {
+      "id": "s06",
+      "from": 2084,
+      "durationInFrames": 376,
+      "audio": "audio/vo/s06.mp3",
+      "audioStartFrame": 2101,
+      "audioSeconds": 11.136
+    },
+    {
+      "id": "s07",
+      "from": 2460,
+      "durationInFrames": 240,
+      "audio": "audio/vo/s07.mp3",
+      "audioStartFrame": 2477,
+      "audioSeconds": 6.6
+    },
+    {
+      "id": "s08",
+      "from": 2700,
+      "durationInFrames": 376,
+      "audio": "audio/vo/s08.mp3",
+      "audioStartFrame": 2717,
+      "audioSeconds": 11.136
+    },
+    {
+      "id": "s09",
+      "from": 3076,
+      "durationInFrames": 293,
+      "audio": "audio/vo/s09.mp3",
+      "audioStartFrame": 3093,
+      "audioSeconds": 8.376
+    },
+    {
+      "id": "s10",
+      "from": 3369,
+      "durationInFrames": 492,
+      "audio": "audio/vo/s10.mp3",
+      "audioStartFrame": 3386,
+      "audioSeconds": 15
+    },
+    {
+      "id": "s11",
+      "from": 3861,
+      "durationInFrames": 417,
+      "audio": "audio/vo/s11.mp3",
+      "audioStartFrame": 3878,
+      "audioSeconds": 12.504
+    },
+    {
+      "id": "s12",
+      "from": 4278,
+      "durationInFrames": 566,
+      "audio": "audio/vo/s12.mp3",
+      "audioStartFrame": 4295,
+      "audioSeconds": 17.472
+    },
+    {
+      "id": "s13",
+      "from": 4844,
+      "durationInFrames": 375,
+      "audio": "audio/vo/s13.mp3",
+      "audioStartFrame": 4861,
+      "audioSeconds": 11.088
+    },
+    {
+      "id": "s14",
+      "from": 5219,
+      "durationInFrames": 600,
+      "audio": "audio/vo/s14.mp3",
+      "audioStartFrame": 5236,
+      "audioSeconds": 18.6
+    },
+    {
+      "id": "s15",
+      "from": 5819,
+      "durationInFrames": 480,
+      "audio": "audio/vo/s15.mp3",
+      "audioStartFrame": 5836,
+      "audioSeconds": 14.592
+    },
+    {
+      "id": "s16",
+      "from": 6299,
+      "durationInFrames": 463,
+      "audio": "audio/vo/s16.mp3",
+      "audioStartFrame": 6316,
+      "audioSeconds": 14.04
+    },
+    {
+      "id": "s17",
+      "from": 6762,
+      "durationInFrames": 380,
+      "audio": "audio/vo/s17.mp3",
+      "audioStartFrame": 6779,
+      "audioSeconds": 11.256
+    }
+  ]
+}

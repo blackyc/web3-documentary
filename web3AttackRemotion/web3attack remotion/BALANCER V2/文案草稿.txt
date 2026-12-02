@@ -1,0 +1,68 @@
+一个看似微不足道的数学舍入误差，如何在特定条件下被放大，最终导致多个链上的 DeFi 流动性池遭到攻击，balance V2 
+
+
+
+看似微不足道的数学误差，却被黑客利用攻击获利一亿美金！
+
+
+
+1. 我们将要分析balace v2的攻击，考虑到aramid的损失太小不太适合做成第一期视频，所以重新选择了这个事件，你先在hacklabs中找到exp.sol 复盘poc，然后做好渲染特效的准备，数学误差的视觉效果先理解原理。 2. 爬取线索网页找到信息。
+
+
+
+不只是解释最终发现的漏洞，而是呈现安全研究人员如何调查：
+- 最初观察到了什么异常？
+- 如何判断这是精度问题，而不是普通价格操纵？
+- 哪些交易真正揭示了漏洞原理？
+- 哪些早期分析方向是错误的？
+- 如何从单笔交易推导出整个攻击过程？
+
+
+3. Forge Fork 应该记录什么？
+我建议在本地复现时，把每一个 Swap Step 的数据记录下来，形成可供 Remotion 读取的数据集。
+数学计算
+
+让观众看到误差是怎么产生的。
+- 原始输入金额
+原始输入金额
+Scaling Factor
+理论缩放结果
+Solidity 实际计算结果
+被截断的小数部分
+计算得到的 amountIn
+
+- 池子状态
+让观众看到每次计算对整个资金池的影响。
+- Swap 前后各 Token Balance
+- Invariant D
+- BPT Total Supply
+- BPT 理论价值
+- Rate Provider 返回值
+
+
+- 攻击者收益
+让观众看到攻击者到底获得了什么。
+- 实际支付的 Token
+- 实际获得的 Token
+- Vault Delta
+- Attacker Internal Balance
+- 累计资产变化
+
+
+
+解释要通俗易懂，同时不失去我们的专业性
+
+
+
+
+https://forum.balancer.fi/t/bip-892-distribution-of-rescued-funds-from-balancer-v2-november-3rd-2025-attacks/6883?utm_source=chatgpt.com
+黑客救援
+
+
+
+关键问题：
+虽然它本应向上取整。为什么呢？根据经验法则，取整应该始终有利于协议而非用户。向下取整 swapRequest.amount 会导致所需支付金额略微偏低：在计算 invariant 时，资金池“认为”用户提取的金额少于实际金额，因此计算出的 amountIn 也较小。因此，交换后，invariant 的值可能低于实际值。在大多数情况下，这种差一的误差可以忽略不计。
+
+
+
+

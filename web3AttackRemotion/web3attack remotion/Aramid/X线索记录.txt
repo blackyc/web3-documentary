@@ -1,0 +1,11 @@
+Voi Network  @Voi_Net  下午2:21 · 2026年11月22日  https://x.com/Voi_Net/status/2124387898757611938
+
+
+Aramid Bridge  @AramidFinance    Aramid Bridge 事件更新
+昨晚，我们的 Base 桥合约通过一个签名重放漏洞被利用。该问题仅限于我们的 Base EVM 合约——没有私钥、多签或签名者基础设施被泄露。    https://x.com/AramidFinance/status/2124550598267928832
+
+
+
+dork.fi
+@dork_fi
+https://x.com/dork_fi/status/2124592624384528545

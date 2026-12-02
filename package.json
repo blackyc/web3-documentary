@@ -1,32 +1,64 @@
 {
   "name": "web3-documentary",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "AI-assisted Web3 technical documentary pipeline — Remotion + Manim + Three.js + FFmpeg",
   "repository": {},
-  "license": "UNLICENSED",
+  "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "private": true,
   "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/captions": "4.0.545",
     "@remotion/cli": "4.0.545",
+    "@remotion/fonts": "4.0.545",
+    "@remotion/media": "4.0.545",
+    "@remotion/media-utils": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "@remotion/transitions": "4.0.545",
+    "gsap": "3.15.1",
+    "lucide-react": "1.77.0",
+    "motion": "14.14.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.545"
+    "remotion": "4.0.545",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.545",
     "@types/react": "19.3.0",
+    "@types/three": "0.187.0",
     "@types/web": "0.0.166",
     "eslint": "10.12.0",
     "prettier": "3.8.1",
     "typescript": "5.9.3"
   },
   "scripts": {
+    "studio": "remotion studio",
     "dev": "remotion studio",
+    "compositions": "remotion compositions",
+    "render": "node scripts/render.mjs",
+    "render:basics": "node scripts/render.mjs TestBasics --out output/test-remotion-basics.mp4",
+    "render:three": "node scripts/render.mjs TestThree --out output/test-three.mp4",
+    "render:audio": "node scripts/render.mjs TestAudioSubtitles --out output/test-audio-subtitles.mp4",
+    "render:balancer": "node scripts/render.mjs Episode-Balancer-V2 --out output/balancer-v2.mp4",
+    "episode:voice": "node scripts/build-voiceover.mjs btc-quantum",
+    "episode:render": "node scripts/render.mjs Episode-BTC-Quantum --out output/btc-ai-quantum.mp4",
+    "frames": "node scripts/extract-frames.mjs",
+    "inspect": "node scripts/inspect-video.mjs",
+    "audio:duration": "node scripts/audio-duration.mjs",
+    "qa": "node scripts/qa.mjs",
+    "acceptance": "node scripts/acceptance.mjs",
+    "assets:test": "node scripts/setup-test-assets.mjs",
+    "assets:placeholder": "node scripts/placeholder-audio.mjs",
+    "manim:preview": "node scripts/manim.mjs -ql",
+    "manim:test": "node scripts/manim.mjs -qh",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src && tsc --noEmit",
     "build": "remotion bundle",
-    "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "upgrade": "remotion upgrade"
   },
   "allowScripts": {
     "esbuild": false

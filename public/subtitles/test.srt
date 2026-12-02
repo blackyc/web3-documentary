@@ -1,0 +1,11 @@
+1
+00:00:00,600 --> 00:00:06,026
+Zero-knowledge proofs let a verifier check a claim without seeing the witness.
+
+2
+00:00:06,026 --> 00:00:09,853
+The circuit holds the rules, and the proof stays small.
+
+3
+00:00:09,853 --> 00:00:12,705
+Nothing private ever leaves this machine.

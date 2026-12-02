@@ -1,0 +1,45 @@
+Aramid/
+├── 00_sources/
+│   ├── official_announcements.md
+│   ├── security_reports.md
+│   ├── social_media.md
+│   └── source_reliability.md
+│
+├── 01_timeline/
+│   ├── raw_timeline.md
+│   ├── verified_timeline.json
+│   └── event_relationships.md
+│
+├── 02_transactions/
+│   ├── base_claims.json
+│   ├── base_swaps.json
+│   ├── algorand_transfers.json
+│   ├── voi_transfers.json
+│   └── transaction_traces/
+│
+├── 03_addresses/
+│   ├── address_labels.json
+│   ├── address_relationships.json
+│   └── fund_flows.json
+│
+├── 04_vulnerability/
+│   ├── attack_root_cause.md
+│   ├── signature_analysis.md
+│   ├── abi_encoding_analysis.md
+│   └── poc_analysis.md
+│
+├── 05_financial_impact/
+│   ├── asset_movements.json
+│   ├── losses.md
+│   └── fund_destinations.md
+│
+├── 06_video/
+│   ├── narration.md
+│   ├── storyboard.json
+│   ├── scene_data.json
+│   └── sound_design.json
+│
+└── 07_verification/
+    ├── verified_facts.md
+    ├── unverified_claims.md
+    └── final_review.md

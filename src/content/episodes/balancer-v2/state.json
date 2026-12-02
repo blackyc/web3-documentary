@@ -1,0 +1,49 @@
+{
+  "source": "Forge fork @ block 23717396 · DeFiHackLabs BalancerV2 PoC",
+  "block": 23717396,
+  "tx1": {
+    "hash": "0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742",
+    "time": "07:46:47",
+    "unix": 1762156007,
+    "kind": "batchSwap"
+  },
+  "tx2": {
+    "hash": "0xd155207261712c35fa3d472ed1e51bfcd816e616dd4f517fa5959836f5b48569",
+    "time": "07:48:11",
+    "unix": 1762156091,
+    "gapSeconds": 84,
+    "kind": "manageUserBalance"
+  },
+  "pools": {
+    "oseth": {
+      "name": "osETH / WETH",
+      "address": "0xDACf5Fa19b1f720111609043ac67A9818262850c",
+      "rounds": 30,
+      "trick": 17,
+      "steps": { "drain": 22, "loop": 90, "settle": 9, "total": 121 },
+      "rate": { "before": "1.027334468911956918", "after": "0.020189496181073356" },
+      "supply": { "before": "11847.097352927601082261", "after": "11893.097110063641448681" },
+      "balances": {
+        "before": { "WETH": "4922.356564867078856521", "osETH": "6851.581236039298760900" },
+        "after": { "WETH": "298.755056013795788021", "osETH": "0.458281808550666640" }
+      },
+      "profit": { "WETH": "4623.601508853283068500", "osETH": "6851.122954230748094260", "BPT": "44.154666372672521145" },
+      "scaling": { "osETH": "1.058109553424427048" }
+    },
+    "wsteth": {
+      "name": "wstETH / WETH",
+      "address": "0x93d199263632a4EF4Bb438F1feB99e57b4b5f0BD",
+      "rounds": 25,
+      "trick": 4,
+      "steps": { "drain": 22, "loop": 75, "settle": 9, "total": 106 },
+      "rate": { "before": "1.051822276543189290", "after": "0.003887452481460897" },
+      "supply": { "before": "6825.542625640929750169", "after": "16846.717723004337996354" },
+      "balances": {
+        "before": { "wstETH": "4270.841022451395518160", "WETH": "1977.057709608602150017" },
+        "after": { "wstETH": "43.583046335743313760", "WETH": "12.405703727320448301" }
+      },
+      "profit": { "wstETH": "4227.257976115652204400", "WETH": "1964.652005881281701716", "BPT": "10020.413668455251157822" },
+      "scaling": { "wstETH": "1.218116415279760760" }
+    }
+  }
+}

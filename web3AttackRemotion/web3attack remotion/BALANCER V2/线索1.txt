@@ -1,0 +1,87 @@
+
+
+  
+Nov-03-2025 07:46:47 AM +UTC   
+Unix 1762156007
+23717397
+https://etherscan.io/tx/0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742?utm_source=chatgpt.com
+
+
+Nov-03-2025 07:48:11 AM +UTC
+unix 1762156091
+距离第一笔交易仅 84 秒。
+https://etherscan.io/tx/0xd155207261712c35fa3d472ed1e51bfcd816e616dd4f517fa5959836f5b48569?utm_source=chatgpt.com
+
+0x0e9c9473d0c504da72763426719f6f03a15544d5  -> 0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b  tornado.Cash
+
+
+
+
+https://app.blocksec.com/phalcon/explorer/tx/eth/0x6ed07db1a9fe5c0794d44cd36081d6a6df103fab868cdd75d581e3bd23bc9742
+
+
+
+
+
+
+
+
+
+UTC时间07:46 — 以太坊、Arbitrum、Base、Optimism和Polygon上几乎同时检测到首批恶意交易。
+
+UTC时间07:46 — Bitfinding成功抢先攻击以太坊主网，追回了价值约96.4万美元的WETH、wstETH、weETH、rETH和osETH。
+
+UTC时间07:52 — Hypernative的安全监控系统检测到可疑活动，并与Balancer的运营团队建立了紧急联系。随后设立了作战指挥中心，协调应对措施。
+
+UTC时间08:07 — 受影响网络上的V6可组合稳定池部署已暂停，立即保护了1930万美元的流动性。
+
+UTC时间08:14 — SEAL 911主动联系了Balancer，此前他们已独立在其系统中标记了攻击者钱包。
+
+UTC时间08:29 — 团队已完成对受影响链上所有攻击者地址的识别和标记，从而使交易所和其他协议能够采取下游安全措施。
+
+UTC时间09:50 — Balancer通过其官方X/Twitter账号首次公开披露了此次事件，警告用户注意正在发生的事件，但避免透露可能导致模仿攻击的技术细节。
+
+UTC时间11:01 — 受影响的资金池已激活恢复模式，用户可通过简化的比例退出机制安全地提取剩余资金。
+
+
+应急响应行动
+V6池暂停
+
+保护了1930万美元的脆弱流动性。主要流动性提供者（Crypto.com、Ether.fi）已安全提款。
+
+
+Gnosis 对顶级代币实施了零每日桥接限额，冻结了被盗资金的跨链转移。
+
+白帽恢复（SEAL 安全港框架）
+通过白帽手段，多条链条共追回了460 万美元。
+
+以太坊（Bitfinding）——已追回约 96.4 万美元。136.0 WETH、11.0 wstETH、6.6 weETH、6.2 rETH、105.2 osETH
+Polygon（安全港白帽黑客）——追回约268万美元。680万美元MaticX，800万美元WPOL，7.2万美元stMatic，290万美元TruMATIC。
+基础（安全港白帽）——追回约 16.1 万美元。17.0 WETH，24.2 rETH，0.1 weETH
+Arbitrum（匿名白帽）——追回约 4.9 万美元。13.8 个 ETH、各种稳定币和 LST——已返还给 DAO 多重签名
+StakeWise DAO 紧急行动
+StakeWise DAO在首次攻击发生90 分钟后，利用其多重签名治理机制执行了紧急恢复：
+
+已追回5,041 个 osETH — 约 1900 万美元（占被盗 osETH 的 73.5%）
+13,496 个 osGNO被​​找回——约 190 万美元（100% 被盗 osGNO）
+StakeWise 通过其自身的治理流程直接向用户进行分发。
+
+影响概要
+攻击者造成的损失：1.2118亿美元
+
+受保护资金（减损措施）：约1930万美元
+
+紧急 CSPv6 资金池暂停：1930 万美元
+追回资金：约2150万美元
+
+白帽救援行动（海豹突击队框架）：460万美元
+StakeWise DAO紧急行动：2180万美元
+其他干预措施：灵知与莫内里姆
+通过协调应对措施获得的资金：约 4570 万美元
+
+
+
+https://blog.bearby.io/blog/balancer-v2-stable-pool-hack-2025/?utm_source=chatgpt.com
+这里说明的非常清楚了。
+
+

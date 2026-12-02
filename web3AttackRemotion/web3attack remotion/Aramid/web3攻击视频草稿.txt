@@ -1,0 +1,152 @@
+观众看到的不是一堆 Solidity 代码，而是：
+- 攻击发生前，协议里有多少钱。
+- 攻击者什么时候进入，调用了什么合约。
+- 闪电贷资金如何流动，哪些地址参与了攻击。
+- 漏洞是如何一步步被利用的。
+- 资金如何从受害协议转移到攻击者手中。
+- 最后资金去了哪里，有没有经过混币器、跨链桥或交易所。
+
+
+
+
+Aramid Attack Investigation Dataset（攻击事件调查数据集）。
+
+60,500,000美元 × 6.7096 ≈ 405,930,800元人民币（约4.06亿元）。
+
+
+事实层： 发生了什么，什么时间发生，资金去了哪里。
+解释层： 为什么能够发生，漏洞在哪里，为什么攻击者能够获利。
+Protocol	Aramid Bridge
+攻击日期	2026-11-21
+涉及网络	Base、Voi、Algorand
+攻击合约	Base Bridge Proxy
+受影响资产	aVOI、VOI、ALGO、USDC
+漏洞分类	Signature Validation / Replay
+攻击交易	原始 Claim 交易及后续重复 Claim
+攻击者	Base 地址、Algorand 地址及关联地址
+事件状态	暂停、账户 Rekey、资金追踪
+DeFiHackLabs 的 PoC 在 Base 分叉环境中复现了单笔授权转账被领取 16 次，释放 1,596,801,600 aVOI，并通过 Uniswap V3 兑换约 3,564.80 USDC。
+
+而 Voi Network 后续发布的事件报告披露了另一条更完整的跨链资产损失路径：约 125M 原生 VOI 离开 Voi 托管账户，其中约 91.6M 被卖出，约 30.2M 尚未售出。Aramid 的公开说明还提到直接损失约 8,500 美元
+
+B. 原始攻击交易数据
+这是最重要的一部分，建议你建立一个独立的交易数据库。
+
+至少收集以下内容：
+数据	作用
+Tx Hash	每一笔交易的唯一证据
+Block Number	确定攻击顺序
+Timestamp	生成时间线
+From / To	地址之间的调用关系
+Method Selector	判断调用了什么函数
+Input Data	分析 Claim 参数
+Event Logs	识别资金转移和事件
+Token Transfers	还原资金流
+Gas Used	展示交易成本
+Transaction Status	判断成功或失败
+
+
+建议为每个地址建立独立记录：
+地址角色	需要记录
+Bridge Proxy	跨链桥入口
+Attacker	攻击发起地址
+Exploit Contract	执行重复 Claim 的合约
+Recipient	签名指定的收款人
+aVOI Token	Base 侧代币
+Uniswap Pool	兑换资金的池子
+Voi Escrow	原生 VOI 托管账户
+Redeemer	后续接收和兑换 VOI 的地址
+
+
+
+
+
+画面设计
+我建议把整个事件拆成三个独立的资金流：
+1. Algorand → Base：原始跨链转账与 aVOI 重复领取。
+2. Base → Uniswap：aVOI 被抛售，换取 USDC。
+3. Base / Algorand → Voi：无背书资产引发后续原生 VOI 释放，以及最终资金归集。
+
+
+E. 攻击技术证据
+这部分你应该重点研究，因为它决定视频能不能达到专业审计报告的深度。
+
+目前 DeFiHackLabs 已经提供了一个很好的入口：
+Aramid_exp.sol
+
+DeFiHackLabs / src/test/2026-11/
+
+DeFiHackLabs 源码仓库
+
+建议提取：
+- 漏洞函数 claim()
+- 签名验证所覆盖的数据字段
+- Proof Tuple 的 ABI 编码方式
+- Duplicate Claim Guard 的计算方式
+- 16 次不同编码的 Claim
+- 第 17 次重复提交失败的验证
+- Uniswap V3 兑换过程
+- Foundry 完整执行 Trace
+
+
+
+F. 事件响应与后续影响
+不要在攻击者拿到资金时就结束视频。
+
+还需要收集：
+- Aramid 官方暂停桥接的时间。
+- Voi / Algorand 托管账户 Rekey 的交易。
+- 攻击者是否继续尝试其他代币。
+- 哪些交易最终进入 Pending 状态。
+- 资金是否被套利机器人、流动性池或其他地址吸收。
+- 后续有没有追回、冻结或赔偿。
+Voi Network 的公开事件报告已经给出了部分线索，包括 6:34–6:36 PM 的 Rekey，以及攻击者之后的其他尝试。
+teapawt
+
+
+Aramid · Preliminary Timeline
+1. 12:22 – 14:04
+   
+   小额探测交易，涉及 USDC、cbBTC 和 ALGO。
+   
+   需要调查：这些探测交易是否属于后续攻击者。
+2. 14:12 – 15:12
+   
+   13,154 ALGO 存入后，Base 侧返回 71,907 aALGO，随后跨链返回并抽走约 70,000 ALGO。
+3. 16:00
+   
+   第一笔 aVOI 存款出现，随后在 Base 上被重复 Claim 16 次。
+4. 16:05 – 18:15
+   
+   多轮攻击持续进行，约 1.73B aVOI 存入对应 27.1B aVOI 释放，单轮规模最高达到约 818M。
+5. 17:10 – 17:11
+   
+   Base 上 Uniswap aVOI/USDC 池发生大额抛售，价格快速崩跌。
+6. 17:35 – 18:02
+   
+   Voi 侧 Aramid 托管账户释放约 125M 原生 VOI。
+7. 17:44 – 17:46
+   
+   约 460M aVOI 被抛入 Algorand 侧流动性池。
+8. 18:34 – 18:36
+   
+   Aramid 对 Algorand 和 Voi 的托管账户执行 Rekey，攻击被遏制。
+9. 18:56 – 19:07
+   
+   攻击者尝试其他代币，相关跨链转账显示为 Pending。
+10. 19:22
+    
+    Base 侧约 4.1K USDC 转移至一个尚未识别的合约。
+以上均为公开报告中的时间，不能直接视为已经由原始交易逐笔验证的完整时间线。
+teapawt
+
+
+这份时间线有一个非常值得深入挖掘的地方：
+
+攻击者似乎并不是一开始就直接进行大规模 aVOI 重复领取。
+
+先有小额探测，再有 aALGO 方向的资产抽取，之后才进入 aVOI 大规模攻击。
+
+如果链上证据能够证明这些行为之间的关联，这会让整个视频有一个非常好的故事开头：攻击者如何测试桥接系统，发现可以利用的缺陷，最终扩大攻击规模。
+
+

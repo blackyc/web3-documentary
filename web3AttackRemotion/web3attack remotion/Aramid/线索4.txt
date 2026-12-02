@@ -1,0 +1,27 @@
+DorkFi Security Update | November 22, 2026
+
+We are aware of the November 21 Aramid Bridge exploit and have been closely monitoring developments.
+
+According to Aramid's latest update, the incident originated from a vulnerability in its Base bridge contract, resulting in the issuance of unbacked aVOI on Base and Algorand.
+
+As a precaution, DorkFi paused the aVOI market shortly after becoming aware of the incident, at approximately 3 PM PST yesterday. We have also paused the following markets on Voi Network while we assess potential exposure:
+
+- aUSDC
+- aETH
+- aBTC
+-  acbBTC
+- aALGO
+
+Withdrawals and repayments remain available in the affected markets.
+
+Our team is actively investigating the potential impact on DorkFi and coordinating with the Aramid team to determine the appropriate next steps.
+
+Our priority remains the safety of our users and the integrity of the protocol. We will provide further updates as more information becomes available.
+
+Thank you for your patience and understanding.
+
+— The DorkFi Team
+上午3:55 · 2026年11月23日
+·
+1,547
+ 查看

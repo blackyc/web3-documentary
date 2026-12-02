@@ -1,0 +1,3 @@
+forge-std/=lib/forge-std/src/
+@balancer-labs/v2-solidity-utils/=lib/balancer/solidity-utils/
+@balancer-labs/v2-interfaces/=lib/balancer/interfaces/

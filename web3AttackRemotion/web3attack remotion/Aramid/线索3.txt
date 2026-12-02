@@ -1,0 +1,53 @@
+Aramid Bridge 事件更新
+
+昨晚，我们的 Base 桥合约通过一个签名重放漏洞被利用。该问题仅限于我们的 Base EVM 合约——没有私钥、多签或签名者基础设施被泄露。
+上午1:08 · 2026年11月23日
+·
+2,932
+ 查看
+
+
+2/ 桥接已暂停，Algorand 和 Voi 的托管账户均已重新加钥。上午1:08 · 2026年11月23日
+·
+463
+ 查看
+
+
+3/ What was affected:
+The attacker directly took ~$8.5K (~58.8K ALGO and $4.2K USDC, primarily from selling unbacked aVOI on Base Uniswap).
+~125M native VOI left the Voi escrow before the halt (~91.6M sold on HumbleSwap; ~30.2M sitting unsold on Voi).
+
+上午1:08 · 2026年11月23日
+·
+494
+ 查看
+
+4/ Unbacked aVOI was issued on Base and Algorand. Do not trade Base aVOI (0xb40C…22f9). We will remove it from the bridge and refund anyone who held it before 21:06 UTC Nov 21.
+上午1:08 · 2026年11月23日
+·
+283
+ 查看
+
+
+5/ Where things stand:
+The contract fix is done and our auditors are verifying it right now.
+Once verified, we’ll upgrade the EVM contracts, clean up the unbacked aVOI, process stuck transfers, and reopen the bridge.
+上午1:08 · 2026年11月23日
+·
+258
+ 查看
+
+
+6/We may open the bridging between Voi and Algorand sooner, but after the tokens ownership is resolved on both chains.
+A full technical post-mortem will follow.
+上午1:08 · 2026年11月23日
+·
+237
+ 查看
+
+7/ If you had a transfer stuck during the pause, or were affected in any way, open a ticket in our official Discord with your wallet address and tx hash.
+上午1:08 · 2026年11月23日
+·
+209
+ 查看
+

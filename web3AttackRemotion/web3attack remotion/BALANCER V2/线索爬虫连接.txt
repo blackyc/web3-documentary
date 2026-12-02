@@ -1,0 +1,10 @@
+https://medium.com/balancer-protocol/nov-3-exploit-post-mortem-51dcbeb6b020
+
+
+https://www.certora.com/blog/breaking-down-the-balancer-hack
+
+
+https://blog.trailofbits.com/2025/11/07/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem/
+
+
+https://forum.balancer.fi/t/bip-892-distribution-of-rescued-funds-from-balancer-v2-november-3rd-2025-attacks/6883?utm_source=chatgpt.com

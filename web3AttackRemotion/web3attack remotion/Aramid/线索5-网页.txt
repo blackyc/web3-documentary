@@ -1,0 +1,22 @@
+https://incident.aramid.finance/#addrs、
+
+黑客标记地址
+
+
+https://incident.aramid.finance/#plan
+
+可能的解决计划
+
+
+https://incident.aramid.finance/#overview
+
+统计/资金，voi 托管
+
+
+可视化流程：Base、Algorand 和 Voi 中谁做了什么
+
+
+
+
+https://onchainattack.org/document/examples/2026-11-aramid-bridge-base-contract-signature-replay-unbacked-avoi-redemption/?utm_source=chatgpt.com
+

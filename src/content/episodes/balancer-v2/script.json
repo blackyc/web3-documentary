@@ -1,0 +1,269 @@
+{
+  "slug": "balancer-v2",
+  "title": "Balancer V2 — 一次舍入的账单",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 6120,
+  "shots": [
+    {
+      "id": "cold-open",
+      "chapter": "00",
+      "kicker": "COLD OPEN",
+      "from": 0,
+      "durationInFrames": 450,
+      "stamp": "2025.11.03 · 07:46:47 UTC",
+      "rateLabel": "1 osETH × 1.058109553424427048",
+      "number": "17.987862",
+      "line1": "程序把小数点后面，丢掉了。",
+      "line2": "平时，没人会在意。",
+      "lossLabel": "2025 年 11 月 3 日 · 多链合计损失",
+      "title1": "丢掉一个零头",
+      "title2": "赔掉一亿多美元",
+      "sub": "BALANCER V2 攻击事件",
+      "source": "Certora · Balancer Post-Mortem · OpenZeppelin"
+    },
+    {
+      "id": "counter",
+      "chapter": "01",
+      "kicker": "柜台",
+      "from": 450,
+      "durationInFrames": 720,
+      "title": "先看清这台机器",
+      "lead": "这次的目标，是一个 osETH / WETH 稳定池。池子里只有两种资产，和一张股份凭证。",
+      "items": [
+        {
+          "tag": "VAULT",
+          "name": "总账房",
+          "text": "所有池子的钱，都在金库里统一保管、统一记账。"
+        },
+        {
+          "tag": "POOL",
+          "name": "兑换柜台",
+          "text": "只认自己那几种资产，按一条数学曲线报价。"
+        },
+        {
+          "tag": "BPT",
+          "name": "股份凭证",
+          "text": "持有它，就按比例拥有柜台里的资产。"
+        }
+      ],
+      "invariantName": "平衡分",
+      "invariantEn": "INVARIANT",
+      "invariantText": "柜台用来自查：整体还站不站得住。它不是美元总价。",
+      "source": "Balancer V2 · Composable Stable Pool"
+    },
+    {
+      "id": "rule",
+      "chapter": "02",
+      "kicker": "规则",
+      "from": 1170,
+      "durationInFrames": 1140,
+      "title": "一条本来保护协议的规则",
+      "lead": "假设你要拿走 17 个 osETH。柜台得先把它换算成底层资产。",
+      "labels": {
+        "ask": "你指定拿走",
+        "rate": "汇率牌提供的价格",
+        "real": "真实价值"
+      },
+      "formula": [
+        "17.000000",
+        "×",
+        "1.058109553424427048",
+        "=",
+        "17.987862…"
+      ],
+      "cutTitle": "进入柜台计算的数：17",
+      "cutNote": "小数部分被直接砍掉，只留整数",
+      "cutTag": "FixedPoint.mulDown",
+      "compare": {
+        "actual": "实际拿走",
+        "actualValue": "17.988",
+        "booked": "柜台记账",
+        "bookedValue": "17",
+        "diff": "差额",
+        "diffValue": "0.988"
+      },
+      "chain": [
+        "柜台以为你拿得更少",
+        "于是算出的应付更少",
+        "你少付了钱"
+      ],
+      "nuance1": "向下取整本身没有错。",
+      "nuance2": "错的是：在这条路径上，它站到了用户那一边。",
+      "code": "swapRequest.amount = _upscale(swapRequest.amount, scalingFactors[indexOut]);",
+      "codeTag": "_swapGivenOut / _upscale",
+      "oneWei": "单次只差一个最小单位（wei）。放在正常池子里，可以忽略。",
+      "source": "Certora · Breaking Down the Balancer Hack",
+      "trickText": "这个池子最亏的一档：折算后 17.987862，被砍成 17。",
+      "nuance3": "真正的教训：只证明「池子不会凭空造币」还不够，还要证明「一来一回不会变多」。"
+    },
+    {
+      "id": "attack",
+      "chapter": "03",
+      "kicker": "两笔交易",
+      "from": 2310,
+      "durationInFrames": 480,
+      "title": "两笔交易，226 次交换",
+      "lead": "两笔交易，相隔 84 秒。",
+      "tx1Label": "TX 1 · 0x6ed0…9742",
+      "tx1Meta": "batchSwap · 226 次交换 · 两个池子",
+      "tx2Label": "TX 2 · 0xd155…8569",
+      "tx2Meta": "manageUserBalance · 把账面余额提走",
+      "phases": [
+        {
+          "name": "抽干",
+          "steps": 22,
+          "color": "amber"
+        },
+        {
+          "name": "来回",
+          "steps": 90,
+          "color": "danger"
+        },
+        {
+          "name": "结账",
+          "steps": 9,
+          "color": "ok"
+        }
+      ],
+      "note": "同一个 batchSwap 里，两个池子依次被抽干、反复、结账；金库只在最后统一结算。",
+      "source": "DeFiHackLabs PoC · etherscan"
+    },
+    {
+      "id": "drain",
+      "chapter": "04",
+      "kicker": "抽干",
+      "from": 2790,
+      "durationInFrames": 600,
+      "title": "第一段：把池子抽到见底",
+      "lead": "22 步，同一个动作：用 BPT 换走池子里的真资产。",
+      "body": "他手里没有 BPT。金库允许先欠着 —— 账上记一笔负数。",
+      "deficitTag": "欠账 · BPT",
+      "caption": "池子还在，但只剩一层底水。",
+      "note": "余额取自 Forge fork 复现（block 23717396）",
+      "source": "Forge fork · BalancerV2 PoC"
+    },
+    {
+      "id": "loop",
+      "chapter": "05",
+      "kicker": "来回",
+      "from": 3390,
+      "durationInFrames": 780,
+      "title": "第二段：在同一对代币之间来回",
+      "lead": "30 轮，每轮 3 笔：换出一大笔，再用 17 wei 换一次，最后换回去。",
+      "trickLabel": "17 wei",
+      "trickText": "这个池子最亏的一档：折算后 17.987862，被砍成 17。",
+      "rateLabel": "1 个 BPT 的账面价值",
+      "rateBefore": "1.0273",
+      "rateAfter": "0.0202",
+      "caption": "每一轮只赚一点点。90 笔之后，股份凭证几乎归零。",
+      "note": "数值取自 Forge 复现；曲线按 30 轮等距推进",
+      "source": "Forge fork · BalancerV2 PoC"
+    },
+    {
+      "id": "settle",
+      "chapter": "06",
+      "kicker": "结账",
+      "from": 4170,
+      "durationInFrames": 600,
+      "title": "第三段：把欠账还掉",
+      "lead": "9 步，用池子里的代币把 BPT 买回来，还给金库。",
+      "body": "BPT 已经被打到 0.0202。这笔欠账，便宜得离谱。",
+      "debt": "欠账 · BPT",
+      "asset": "已拿走 · 真实资产",
+      "line1": "用便宜的价格还债，带走昂贵的资产。",
+      "line2": "差价，留在外面。",
+      "profitLabel": "这一池的净得",
+      "source": "Forge fork · BalancerV2 PoC"
+    },
+    {
+      "id": "withdraw",
+      "chapter": "07",
+      "kicker": "提现",
+      "from": 4770,
+      "durationInFrames": 390,
+      "title": "84 秒后，第二笔交易",
+      "lead": "第一笔结束时，资产还在金库里，只是记在了他名下。",
+      "internal": "INTERNAL BALANCE",
+      "internalNote": "只是记账，钱没动",
+      "withdraw": "WITHDRAW_INTERNAL",
+      "withdrawNote": "同一批资产，从金库转到他自己的地址。",
+      "final": "到这一刻，钱才出金库。",
+      "source": "Balancer Post-Mortem"
+    },
+    {
+      "id": "aftermath",
+      "chapter": "08",
+      "kicker": "时间线",
+      "from": 5160,
+      "durationInFrames": 720,
+      "title": "从第一笔，到恢复模式",
+      "chains": [
+        "Ethereum",
+        "Arbitrum",
+        "Base",
+        "Optimism",
+        "Polygon"
+      ],
+      "timeline": [
+        {
+          "t": "07:46:47",
+          "d": "第一笔攻击上链"
+        },
+        {
+          "t": "07:48:11",
+          "d": "提现，间隔 84 秒"
+        },
+        {
+          "t": "07:52",
+          "d": "Hypernative 告警"
+        },
+        {
+          "t": "08:07",
+          "d": "暂停受影响池，保住 1,930 万"
+        },
+        {
+          "t": "08:14",
+          "d": "SEAL 911 介入"
+        },
+        {
+          "t": "08:29",
+          "d": "攻击地址全部标记"
+        },
+        {
+          "t": "09:50",
+          "d": "官方公开披露"
+        },
+        {
+          "t": "11:01",
+          "d": "恢复模式，用户可退出"
+        }
+      ],
+      "recovery": [
+        {
+          "k": "白帽救援",
+          "v": "$4.6M"
+        },
+        {
+          "k": "StakeWise 紧急行动",
+          "v": "$21.8M"
+        }
+      ],
+      "total": "$45.7M",
+      "source": "Balancer Post-Mortem · BIP-892 · OpenZeppelin · Bearby"
+    },
+    {
+      "id": "outro",
+      "chapter": "09",
+      "kicker": "结尾",
+      "from": 5880,
+      "durationInFrames": 240,
+      "end1": "错误很小。",
+      "end2": "代价不是。",
+      "caliber": "口径：Balancer 自有 V2 池约 $94.8M；含 Fork 生态 >$120M；本片损失数字采用多链合计 $121.18M。状态数值来自 block 23717396 的 Forge fork 复现。",
+      "source": "Balancer Post-Mortem · BIP-892 · OpenZeppelin · Certora",
+      "stat": "2 笔交易 · 226 次交换 · 84 秒"
+    }
+  ]
+}
