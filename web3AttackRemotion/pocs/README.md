@@ -16,7 +16,7 @@ DeFiHackLabs 在 commit `8a2b37f` 有 929 个 PoC；全库一起编译会被历�
 ## 新建一条攻击的工作区
 
 ```bash
-cd pocs && P=MyAttack && mkdir -p $P/src/test && \
+cd web3AttackRemotion/pocs && P=MyAttack && mkdir -p $P/src/test && \
   cp ../DeFiHackLabs/src/test/interface.sol $P/src/interface.sol && \
   cp ../DeFiHackLabs/src/test/<YYYY-MM>/<Xxx>_exp.sol $P/src/test/ && \
   cp -r ../DeFiHackLabs/lib/forge-std $P/lib/forge-std
